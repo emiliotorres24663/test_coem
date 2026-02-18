@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalle de Consulta — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item active">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item ">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item ">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item ">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item ">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item ">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><a href="consultas_agenda.html">Consultas</a><span class="sep">/</span><span class="current">Detalle CON-2502</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">DG</div>
+        <div class="user-info">
+          <div class="user-name">Dra. García</div>
+          <div class="user-role">Administrativo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">Consulta CON-2502</h1>
+          <p class="page-subtitle">Detalle completo del expediente de consulta</p>
+        </div>
+        <div class="btn-group">
+          <a href="consultas_modificar.html" class="btn btn-secondary">✏️ Modificar</a>
+          <a href="consultas_reprogramar.html" class="btn btn-secondary">🔄 Reprogramar</a>
+          <a href="consultas_cancelar.html" class="btn btn-danger">❌ Cancelar</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+      <!-- Left col -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <!-- General -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Datos generales</span>
+            <span class="badge badge-programada">Programada</span>
+          </div>
+          <div class="card-body">
+            <div class="detail-section">
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Folio</div><div class="value" style="font-family:var(--font-mono)">CON-2502</div></div>
+                <div class="detail-item"><div class="label">Fecha</div><div class="value">17 Feb 2025</div></div>
+                <div class="detail-item"><div class="label">Hora</div><div class="value">09:30 – 10:00</div></div>
+                <div class="detail-item"><div class="label">Especialidad</div><div class="value">Neurología</div></div>
+                <div class="detail-item"><div class="label">Consultorio</div><div class="value">Consultorio 4-B</div></div>
+                <div class="detail-item"><div class="label">Tipo</div><div class="value">Primera vez</div></div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section-title">Médico asignado</div>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Nombre</div><div class="value">Dra. Patricia Sosa</div></div>
+                <div class="detail-item"><div class="label">Cédula</div><div class="value">9870234</div></div>
+                <div class="detail-item"><div class="label">Especialidad</div><div class="value">Neurología</div></div>
+              </div>
+            </div>
+
+            <div class="detail-section" style="margin-bottom:0">
+              <div class="detail-section-title">Notas clínicas</div>
+              <p style="font-size:.875rem;color:var(--clr-text-2)">Paciente refiere cefalea recurrente de 3 semanas de evolución, intensidad 7/10. Sin antecedentes neurológicos previos. Se solicita valoración especializada.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paciente -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Datos del paciente</span>
+            <a href="consultas_buscar_paciente.html" class="btn btn-sm btn-ghost">Ver expediente</a>
+          </div>
+          <div class="card-body">
+            <div class="detail-grid">
+              <div class="detail-item"><div class="label">Nombre completo</div><div class="value">Carlos Herrera López</div></div>
+              <div class="detail-item"><div class="label">CURP</div><div class="value" style="font-family:var(--font-mono);font-size:.82rem">HELC890415HDFRRR09</div></div>
+              <div class="detail-item"><div class="label">Fecha de nacimiento</div><div class="value">15 Abr 1989 (35 años)</div></div>
+              <div class="detail-item"><div class="label">Sexo</div><div class="value">Masculino</div></div>
+              <div class="detail-item"><div class="label">Teléfono</div><div class="value">55 1234-5678</div></div>
+              <div class="detail-item"><div class="label">No. expediente</div><div class="value" style="font-family:var(--font-mono);font-size:.82rem">EXP-004521</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right col: historial -->
+      <div class="card" style="height:fit-content">
+        <div class="card-header"><span class="card-title">Historial de estados</span></div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot timeline-dot-blue">✓</div>
+              <div class="timeline-content">
+                <div class="event">Consulta agendada</div>
+                <div class="time">16 Feb 2025 — 10:22</div>
+                <div class="detail">Por: Admin García</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot timeline-dot-blue">📋</div>
+              <div class="timeline-content">
+                <div class="event">Médico asignado</div>
+                <div class="time">16 Feb 2025 — 11:05</div>
+                <div class="detail">Dra. Patricia Sosa</div>
+              </div>
+            </div>
+            <div class="timeline-item" style="padding-bottom:0">
+              <div class="timeline-dot timeline-dot-blue">🔔</div>
+              <div class="timeline-content">
+                <div class="event">Recordatorio enviado</div>
+                <div class="time">17 Feb 2025 — 08:00</div>
+                <div class="detail">SMS al paciente</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <!-- TODO: endpoint GET /api/consultas/{id}/historial -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

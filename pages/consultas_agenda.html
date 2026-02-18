@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda de Consultas — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item active">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item ">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item ">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item ">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item ">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item ">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><span class="current">Consultas</span><span class="sep">/</span><span class="current">Agenda</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">DG</div>
+        <div class="user-info">
+          <div class="user-name">Dra. García</div>
+          <div class="user-role">Administrativo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">Agenda de Consultas</h1>
+          <p class="page-subtitle">Gestión y seguimiento de citas médicas</p>
+        </div>
+        <div class="btn-group">
+          <a href="consultas_buscar_paciente.html" class="btn btn-secondary">🔍 Buscar paciente</a>
+          <a href="consultas_agendar.html" class="btn btn-primary">➕ Agendar consulta</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-label">Total hoy</div>
+        <div class="stat-value" style="color:var(--clr-primary)">24</div>
+        <div class="stat-desc">consultas agendadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Realizadas</div>
+        <div class="stat-value" style="color:var(--clr-realizada)">11</div>
+        <div class="stat-desc">completadas hoy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-value" style="color:var(--clr-programada)">10</div>
+        <div class="stat-desc">por atender</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-label">Canceladas</div>
+        <div class="stat-value" style="color:var(--clr-cancelada)">3</div>
+        <div class="stat-desc">hoy</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Buscar por paciente, médico o folio...">
+      </div>
+      <select class="form-select" style="width:auto">
+        <option>Todos los estados</option>
+        <option>Programada</option>
+        <option>Realizada</option>
+        <option>Cancelada</option>
+        <option>Reprogramada</option>
+      </select>
+      <input type="date" class="form-input" style="width:auto" value="2025-02-17">
+      <button class="btn btn-secondary btn-sm">Filtrar</button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Consultas del día</span>
+        <span style="font-size:.82rem;color:var(--clr-text-3)">24 registros</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Paciente</th>
+              <th>Médico</th>
+              <th>Especialidad</th>
+              <th>Hora</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code style="font-family:var(--font-mono);font-size:.8rem">CON-2501</code></td>
+              <td>María González Ruiz</td>
+              <td>Dr. Arturo Medina</td>
+              <td>Cardiología</td>
+              <td>08:00</td>
+              <td><span class="badge badge-realizada">Realizada</span></td>
+              <td>
+                <a href="consultas_detalle.html" class="btn btn-sm btn-ghost">Ver</a>
+              </td>
+            </tr>
+            <tr>
+              <td><code style="font-family:var(--font-mono);font-size:.8rem">CON-2502</code></td>
+              <td>Carlos Herrera López</td>
+              <td>Dra. Patricia Sosa</td>
+              <td>Neurología</td>
+              <td>09:30</td>
+              <td><span class="badge badge-programada">Programada</span></td>
+              <td class="btn-group">
+                <a href="consultas_detalle.html" class="btn btn-sm btn-ghost">Ver</a>
+                <a href="consultas_modificar.html" class="btn btn-sm btn-secondary">Editar</a>
+                <a href="consultas_cancelar.html" class="btn btn-sm btn-danger">Cancelar</a>
+              </td>
+            </tr>
+            <tr>
+              <td><code style="font-family:var(--font-mono);font-size:.8rem">CON-2503</code></td>
+              <td>Lucía Martínez Torres</td>
+              <td>Dr. Roberto Vega</td>
+              <td>Pediatría</td>
+              <td>10:00</td>
+              <td><span class="badge badge-reprogramada">Reprogramada</span></td>
+              <td>
+                <a href="consultas_detalle.html" class="btn btn-sm btn-ghost">Ver</a>
+                <a href="consultas_reprogramar.html" class="btn btn-sm btn-secondary">Reprogramar</a>
+              </td>
+            </tr>
+            <tr>
+              <td><code style="font-family:var(--font-mono);font-size:.8rem">CON-2504</code></td>
+              <td>Jorge Ramírez Ortiz</td>
+              <td>Sin asignar</td>
+              <td>Traumatología</td>
+              <td>11:00</td>
+              <td><span class="badge badge-programada">Programada</span></td>
+              <td class="btn-group">
+                <a href="consultas_detalle.html" class="btn btn-sm btn-ghost">Ver</a>
+                <a href="consultas_asignar_medico.html" class="btn btn-sm btn-accent">Asignar médico</a>
+              </td>
+            </tr>
+            <tr>
+              <td><code style="font-family:var(--font-mono);font-size:.8rem">CON-2505</code></td>
+              <td>Ana Luisa Fuentes</td>
+              <td>Dra. Carmen Ríos</td>
+              <td>Ginecología</td>
+              <td>12:30</td>
+              <td><span class="badge badge-cancelada">Cancelada</span></td>
+              <td>
+                <a href="consultas_detalle.html" class="btn btn-sm btn-ghost">Ver</a>
+              </td>
+            </tr>
+            <tr>
+              <td><code style="font-family:var(--font-mono);font-size:.8rem">CON-2506</code></td>
+              <td>Eduardo Silva Mora</td>
+              <td>Dr. Arturo Medina</td>
+              <td>Cardiología</td>
+              <td>14:00</td>
+              <td><span class="badge badge-programada">Programada</span></td>
+              <td class="btn-group">
+                <a href="consultas_detalle.html" class="btn btn-sm btn-ghost">Ver</a>
+                <a href="consultas_modificar.html" class="btn btn-sm btn-secondary">Editar</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <span>Mostrando 6 de 24 registros</span>
+        <div class="pagination">
+          <a href="#" class="page-btn active">1</a>
+          <a href="#" class="page-btn">2</a>
+          <a href="#" class="page-btn">3</a>
+          <a href="#" class="page-btn">›</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

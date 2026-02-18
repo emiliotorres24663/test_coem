@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalle de Cirugía — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item ">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item active">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item ">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item ">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item ">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item ">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><a href="cirugias_agenda.html">Cirugías</a><span class="sep">/</span><span class="current">CIR-0802</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">DG</div>
+        <div class="user-info">
+          <div class="user-name">Dra. García</div>
+          <div class="user-role">Administrativo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">Cirugía CIR-0802</h1>
+          <p class="page-subtitle">Colecistectomía laparoscópica</p>
+        </div>
+        <div class="btn-group">
+          <a href="cirugias_modificar.html" class="btn btn-secondary">✏️ Modificar</a>
+          <a href="cirugias_reprogramar.html" class="btn btn-secondary">🔄 Reprogramar</a>
+          <a href="cirugias_cancelar.html" class="btn btn-danger">❌ Cancelar</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Datos generales</span>
+            <span class="badge badge-proceso">En proceso</span>
+          </div>
+          <div class="card-body">
+            <div class="detail-section">
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Folio</div><div class="value" style="font-family:var(--font-mono)">CIR-0802</div></div>
+                <div class="detail-item"><div class="label">Procedimiento</div><div class="value">Colecistectomía laparoscópica</div></div>
+                <div class="detail-item"><div class="label">Fecha</div><div class="value">17 Feb 2025</div></div>
+                <div class="detail-item"><div class="label">Hora inicio</div><div class="value">09:00</div></div>
+                <div class="detail-item"><div class="label">Duración estimada</div><div class="value">90 min</div></div>
+                <div class="detail-item"><div class="label">Tipo</div><div class="value">Laparoscópica</div></div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section-title">Equipo médico</div>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Cirujano principal</div><div class="value">Dra. Marta Robles</div></div>
+                <div class="detail-item"><div class="label">Anestesiólogo</div><div class="value">Dr. Luis Peña</div></div>
+                <div class="detail-item"><div class="label">Ayudante</div><div class="value">Dr. Héctor Suárez</div></div>
+              </div>
+            </div>
+
+            <div class="detail-section" style="margin-bottom:0">
+              <div class="detail-section-title">Quirófano</div>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Quirófano asignado</div><div class="value">Quirófano 2</div></div>
+                <div class="detail-item"><div class="label">Piso</div><div class="value">Piso 3 — Cirugía</div></div>
+                <div class="detail-item"><div class="label">Estado</div><div class="value"><span class="badge badge-ocupado">Ocupado</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Datos del paciente</span></div>
+          <div class="card-body">
+            <div class="detail-grid">
+              <div class="detail-item"><div class="label">Nombre</div><div class="value">Sandra Trujillo Vásquez</div></div>
+              <div class="detail-item"><div class="label">Edad</div><div class="value">42 años</div></div>
+              <div class="detail-item"><div class="label">Tipo de sangre</div><div class="value">O+</div></div>
+              <div class="detail-item"><div class="label">Alergias</div><div class="value">Penicilina</div></div>
+              <div class="detail-item"><div class="label">Expediente</div><div class="value" style="font-family:var(--font-mono);font-size:.82rem">EXP-006812</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="height:fit-content">
+        <div class="card-header"><span class="card-title">Historial de estados</span></div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot timeline-dot-blue">📋</div>
+              <div class="timeline-content">
+                <div class="event">Cirugía agendada</div>
+                <div class="time">14 Feb 2025 — 16:30</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot timeline-dot-blue">👨‍⚕️</div>
+              <div class="timeline-content">
+                <div class="event">Cirujano asignado</div>
+                <div class="time">15 Feb 2025 — 09:10</div>
+                <div class="detail">Dra. Marta Robles</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--clr-preparacion)">🏥</div>
+              <div class="timeline-content">
+                <div class="event">En preparación</div>
+                <div class="time">17 Feb 2025 — 08:45</div>
+              </div>
+            </div>
+            <div class="timeline-item" style="padding-bottom:0">
+              <div class="timeline-dot" style="background:var(--clr-proceso)">⚡</div>
+              <div class="timeline-content">
+                <div class="event">En proceso</div>
+                <div class="time">17 Feb 2025 — 09:03</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

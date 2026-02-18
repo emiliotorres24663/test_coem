@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportes — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item ">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item ">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item ">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item ">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item active">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item ">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><a href="directivo_dashboard.html">Directivo</a><span class="sep">/</span><span class="current">Reportes</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">LM</div>
+        <div class="user-info">
+          <div class="user-name">Lic. Morales</div>
+          <div class="user-role">Directivo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <h1 class="page-title">Reportes</h1>
+      <p class="page-subtitle">Genera y exporta reportes operativos y estadísticos</p>
+    </div>
+
+    <!-- TODO: GET /api/reportes?tipo=X&desde=Y&hasta=Z -->
+
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px">
+      <!-- Configuración reporte -->
+      <div class="card" style="height:fit-content">
+        <div class="card-header"><span class="card-title">Configurar reporte</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Tipo de reporte <span class="req">*</span></label>
+              <select class="form-select">
+                <option>Consultas por período</option>
+                <option>Cirugías por período</option>
+                <option>Extracciones banco de sangre</option>
+                <option>Ocupación de quirófanos</option>
+                <option>Cancelaciones y reprogramaciones</option>
+                <option>Reporte general operativo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Período</label>
+              <select class="form-select">
+                <option>Hoy</option>
+                <option>Esta semana</option>
+                <option selected>Este mes</option>
+                <option>Último trimestre</option>
+                <option>Personalizado</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Desde</label>
+                <input type="date" class="form-input" value="2025-02-01">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hasta</label>
+                <input type="date" class="form-input" value="2025-02-17">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Formato de exportación</label>
+              <select class="form-select">
+                <option>PDF</option>
+                <option>Excel (.xlsx)</option>
+                <option>CSV</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" style="width:100%;justify-content:center">📊 Generar reporte</button>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-secondary" style="width:100%;justify-content:center">⬇️ Exportar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reportes recientes -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Reportes generados</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nombre</th><th>Tipo</th><th>Período</th><th>Generado por</th><th>Fecha</th><th>Formato</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Consultas_Feb2025</td>
+                <td>Consultas</td>
+                <td>1–17 Feb 2025</td>
+                <td>Lic. Morales</td>
+                <td>17 Feb 10:00</td>
+                <td><span style="background:#fef2f2;color:#dc2626;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600">PDF</span></td>
+                <td class="btn-group">
+                  <button class="btn btn-sm btn-ghost">⬇️ Descargar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Cirugías_Ene2025</td>
+                <td>Cirugías</td>
+                <td>Enero 2025</td>
+                <td>Lic. Morales</td>
+                <td>01 Feb 08:15</td>
+                <td><span style="background:#f0fdf4;color:#16a34a;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600">XLSX</span></td>
+                <td class="btn-group">
+                  <button class="btn btn-sm btn-ghost">⬇️ Descargar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Reporte_General_Q4</td>
+                <td>General</td>
+                <td>Oct–Dic 2024</td>
+                <td>Dir. Ramírez</td>
+                <td>02 Ene 09:00</td>
+                <td><span style="background:#fef2f2;color:#dc2626;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600">PDF</span></td>
+                <td class="btn-group">
+                  <button class="btn btn-sm btn-ghost">⬇️ Descargar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estadísticas — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+<style>
+    .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 0 10px; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .bar { width: 100%; border-radius: 6px 6px 0 0; transition: opacity .15s; min-height: 4px; }
+    .bar:hover { opacity: .8; }
+    .bar-label { font-size: .7rem; color: var(--clr-text-3); white-space: nowrap; }
+    .bar-value { font-size: .72rem; font-weight: 600; }
+    .donut-wrap { display: flex; align-items: center; gap: 24px; }
+    .donut { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .donut svg { transform: rotate(-90deg); }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .7rem; line-height: 1.2; text-align: center; }
+    .donut-center strong { font-size: 1.2rem; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: .8rem; margin-bottom: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item ">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item ">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item ">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item ">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item ">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item active">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><a href="directivo_dashboard.html">Directivo</a><span class="sep">/</span><span class="current">Estadísticas</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">LM</div>
+        <div class="user-info">
+          <div class="user-name">Lic. Morales</div>
+          <div class="user-role">Directivo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">Estadísticas</h1>
+          <p class="page-subtitle">Indicadores operativos · Febrero 2025</p>
+        </div>
+        <select class="form-select" style="width:auto">
+          <option>Febrero 2025</option>
+          <option>Enero 2025</option>
+          <option>Diciembre 2024</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+      <!-- Consultas por semana -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Consultas por semana</span></div>
+        <div class="card-body">
+          <div class="bar-chart">
+            <div class="bar-col">
+              <div class="bar-value">42</div>
+              <div class="bar" style="height:42%;background:var(--clr-primary)"></div>
+              <div class="bar-label">Sem 1</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">58</div>
+              <div class="bar" style="height:58%;background:var(--clr-primary)"></div>
+              <div class="bar-label">Sem 2</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">71</div>
+              <div class="bar" style="height:71%;background:var(--clr-primary)"></div>
+              <div class="bar-label">Sem 3</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">24</div>
+              <div class="bar" style="height:24%;background:var(--clr-border)"></div>
+              <div class="bar-label">Sem 4*</div>
+            </div>
+          </div>
+          <div style="font-size:.72rem;color:var(--clr-text-3);margin-top:8px;text-align:right">* Semana en curso</div>
+        </div>
+      </div>
+
+      <!-- Estado de consultas -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Distribución de consultas</span></div>
+        <div class="card-body">
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg viewBox="0 0 36 36" width="120" height="120">
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e2e6ea" stroke-width="3.5"/>
+                <!-- Realizada: 60% -->
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--clr-realizada)" stroke-width="3.5"
+                  stroke-dasharray="60 40" stroke-dashoffset="0"/>
+                <!-- Programada: 25% -->
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--clr-programada)" stroke-width="3.5"
+                  stroke-dasharray="25 75" stroke-dashoffset="-60"/>
+                <!-- Cancelada: 10% -->
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--clr-cancelada)" stroke-width="3.5"
+                  stroke-dasharray="10 90" stroke-dashoffset="-85"/>
+                <!-- Reprogramada: 5% -->
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--clr-reprogramada)" stroke-width="3.5"
+                  stroke-dasharray="5 95" stroke-dashoffset="-95"/>
+              </svg>
+              <div class="donut-center"><strong>195</strong><span>total</span></div>
+            </div>
+            <div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--clr-realizada)"></div><span>Realizadas — 60% (117)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--clr-programada)"></div><span>Programadas — 25% (49)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--clr-cancelada)"></div><span>Canceladas — 10% (20)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--clr-reprogramada)"></div><span>Reprogramadas — 5% (9)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+      <!-- Cirugías por semana -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Cirugías por semana</span></div>
+        <div class="card-body">
+          <div class="bar-chart" style="height:140px">
+            <div class="bar-col"><div class="bar-value">9</div><div class="bar" style="height:45%;background:var(--clr-proceso)"></div><div class="bar-label">S1</div></div>
+            <div class="bar-col"><div class="bar-value">14</div><div class="bar" style="height:70%;background:var(--clr-proceso)"></div><div class="bar-label">S2</div></div>
+            <div class="bar-col"><div class="bar-value">20</div><div class="bar" style="height:100%;background:var(--clr-proceso)"></div><div class="bar-label">S3</div></div>
+            <div class="bar-col"><div class="bar-value">8</div><div class="bar" style="height:40%;background:var(--clr-border)"></div><div class="bar-label">S4*</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ocupación quirófanos -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Ocupación de quirófanos</span></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.8rem">
+                <span>Quirófano 1</span><span style="font-weight:600">72%</span>
+              </div>
+              <div style="height:8px;background:var(--clr-border);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:72%;background:var(--clr-primary);border-radius:4px"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.8rem">
+                <span>Quirófano 2</span><span style="font-weight:600">85%</span>
+              </div>
+              <div style="height:8px;background:var(--clr-border);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:85%;background:var(--clr-proceso);border-radius:4px"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.8rem">
+                <span>Quirófano 3</span><span style="font-weight:600">61%</span>
+              </div>
+              <div style="height:8px;background:var(--clr-border);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:61%;background:var(--clr-accent);border-radius:4px"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.8rem">
+                <span>Quirófano 4</span><span style="font-weight:600">48%</span>
+              </div>
+              <div style="height:8px;background:var(--clr-border);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:48%;background:var(--clr-accent);border-radius:4px"></div>
+              </div>
+            </div>
+            <div style="opacity:.5">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.8rem">
+                <span>Quirófano 6</span><span style="font-weight:600">— Mantenimiento</span>
+              </div>
+              <div style="height:8px;background:var(--clr-border);border-radius:4px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extracciones por tipo -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Extracciones por tipo</span></div>
+        <div class="card-body">
+          <div class="bar-chart" style="height:140px">
+            <div class="bar-col"><div class="bar-value">48</div><div class="bar" style="height:80%;background:var(--clr-resultado)"></div><div class="bar-label">Voluntaria</div></div>
+            <div class="bar-col"><div class="bar-value">31</div><div class="bar" style="height:52%;background:var(--clr-resultado)"></div><div class="bar-label">Dirigida</div></div>
+            <div class="bar-col"><div class="bar-value">19</div><div class="bar" style="height:32%;background:var(--clr-resultado)"></div><div class="bar-label">Terapéutica</div></div>
+            <div class="bar-col"><div class="bar-value">8</div><div class="bar" style="height:14%;background:var(--clr-resultado)"></div><div class="bar-label">Aféresis</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

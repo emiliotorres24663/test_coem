@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expediente del Paciente — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item ">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item ">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item ">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item active">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item ">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item ">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><a href="extracciones_agenda.html">Banco de Sangre</a><span class="sep">/</span><span class="current">Paciente</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">DG</div>
+        <div class="user-info">
+          <div class="user-name">Dra. García</div>
+          <div class="user-role">Administrativo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">Expediente del Paciente</h1>
+          <p class="page-subtitle">EXP-004521 — Carlos Herrera López</p>
+        </div>
+        <a href="consultas_buscar_paciente.html" class="btn btn-secondary">← Volver a búsqueda</a>
+      </div>
+    </div>
+
+    <!-- TODO: GET /api/pacientes/{id} -->
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px">
+      <!-- Ficha -->
+      <div class="card" style="height:fit-content">
+        <div class="card-body" style="text-align:center;padding:28px">
+          <div class="avatar" style="width:64px;height:64px;font-size:1.5rem;margin:0 auto 16px;background:var(--clr-primary)">CH</div>
+          <div style="font-weight:700;font-size:1.1rem;margin-bottom:4px">Carlos Herrera López</div>
+          <div style="font-size:.82rem;color:var(--clr-text-3);margin-bottom:16px">Masculino · 35 años</div>
+          <span class="badge badge-disponible">Activo</span>
+        </div>
+        <div class="card-footer" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <div class="detail-item"><div class="label">No. expediente</div><div class="value" style="font-family:var(--font-mono);font-size:.82rem">EXP-004521</div></div>
+          <div class="detail-item"><div class="label">CURP</div><div class="value" style="font-family:var(--font-mono);font-size:.75rem">HELC890415HDFRRR09</div></div>
+          <div class="detail-item"><div class="label">Tipo de sangre</div><div class="value"><strong>B+</strong></div></div>
+          <div class="detail-item"><div class="label">Teléfono</div><div class="value">55 1234-5678</div></div>
+          <div class="detail-item"><div class="label">Email</div><div class="value">carlos.h@gmail.com</div></div>
+        </div>
+      </div>
+
+      <!-- Tabs content -->
+      <div>
+        <div class="tabs">
+          <a href="#" class="tab active">Datos generales</a>
+          <a href="consultas_agenda.html" class="tab">Consultas</a>
+          <a href="extracciones_agenda.html" class="tab">Extracciones</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Información clínica</span></div>
+          <div class="card-body">
+            <div class="detail-section">
+              <div class="detail-section-title">Datos personales</div>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Fecha de nacimiento</div><div class="value">15 Abril 1989</div></div>
+                <div class="detail-item"><div class="label">Lugar de nacimiento</div><div class="value">CDMX, México</div></div>
+                <div class="detail-item"><div class="label">Estado civil</div><div class="value">Casado</div></div>
+                <div class="detail-item"><div class="label">Ocupación</div><div class="value">Ingeniero</div></div>
+              </div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-section-title">Antecedentes médicos</div>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Alergias</div><div class="value">Aspirina (hipersensibilidad)</div></div>
+                <div class="detail-item"><div class="label">Enfermedades crónicas</div><div class="value">Ninguna</div></div>
+                <div class="detail-item"><div class="label">Cirugías previas</div><div class="value">Ninguna</div></div>
+                <div class="detail-item"><div class="label">Medicamentos actuales</div><div class="value">Ninguno</div></div>
+              </div>
+            </div>
+            <div class="detail-section" style="margin-bottom:0">
+              <div class="detail-section-title">Contacto de emergencia</div>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Nombre</div><div class="value">Ana Herrera (esposa)</div></div>
+                <div class="detail-item"><div class="label">Teléfono</div><div class="value">55 8765-4321</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

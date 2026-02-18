@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrar Resultado de Extracción — COEM</title>
+<link rel="stylesheet" href="../assets/css/global.css">
+
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="app-sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">C</div>
+      <div>
+        <div class="logo-text">COEM</div>
+        <div class="logo-sub">Sistema Hospitalario</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <!-- Auth / Perfil -->
+      <div class="nav-section">
+        <div class="nav-section-label">Mi cuenta</div>
+        <a href="perfil.html" class="nav-item ">
+          <span class="nav-icon">👤</span><span>Mi perfil</span>
+        </a>
+      </div>
+
+      <!-- Consultas -->
+      <div class="nav-section">
+        <div class="nav-section-label">Consultas</div>
+        <a href="consultas_agenda.html" class="nav-item ">
+          <span class="nav-icon">📅</span><span>Agenda</span>
+        </a>
+        <a href="consultas_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="consultas_buscar_paciente.html" class="nav-item ">
+          <span class="nav-icon">🔍</span><span>Buscar paciente</span>
+        </a>
+      </div>
+
+      <!-- Cirugías -->
+      <div class="nav-section">
+        <div class="nav-section-label">Cirugías</div>
+        <a href="cirugias_agenda.html" class="nav-item ">
+          <span class="nav-icon">🔬</span><span>Agenda</span>
+        </a>
+        <a href="cirugias_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="quirofanos_disponibilidad.html" class="nav-item ">
+          <span class="nav-icon">🏥</span><span>Quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Banco de Sangre -->
+      <div class="nav-section">
+        <div class="nav-section-label">Banco de Sangre</div>
+        <a href="extracciones_agenda.html" class="nav-item active">
+          <span class="nav-icon">🩸</span><span>Agenda</span>
+        </a>
+        <a href="extracciones_agendar.html" class="nav-item ">
+          <span class="nav-icon">➕</span><span>Agendar</span>
+        </a>
+        <a href="pacientes_consultar.html" class="nav-item ">
+          <span class="nav-icon">👥</span><span>Pacientes</span>
+        </a>
+      </div>
+
+      <!-- Monitoreo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Monitoreo</div>
+        <a href="monitor_quirofanos_panel.html" class="nav-item ">
+          <span class="nav-icon">🖥️</span><span>Panel quirófanos</span>
+        </a>
+      </div>
+
+      <!-- Directivo -->
+      <div class="nav-section">
+        <div class="nav-section-label">Directivo</div>
+        <a href="directivo_dashboard.html" class="nav-item ">
+          <span class="nav-icon">📊</span><span>Tablero</span>
+        </a>
+        <a href="directivo_reportes.html" class="nav-item ">
+          <span class="nav-icon">📄</span><span>Reportes</span>
+        </a>
+        <a href="directivo_estadisticas.html" class="nav-item ">
+          <span class="nav-icon">📈</span><span>Estadísticas</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="logout-btn">
+        <span>🚪</span><span class="logout-text">Cerrar sesión</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <nav class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep">/</span><a href="extracciones_agenda.html">Banco de Sangre</a><span class="sep">/</span><span class="current">Registrar resultado</span></nav>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="avatar">DG</div>
+        <div class="user-info">
+          <div class="user-name">Dra. García</div>
+          <div class="user-role">Administrativo</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <div class="page-header">
+      <h1 class="page-title">Registrar Resultado de Extracción</h1>
+      <p class="page-subtitle">EXT-3302 — Graciela Méndez · A+</p>
+    </div>
+
+    <!-- TODO: POST /api/extracciones/{id}/resultado -->
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:20px;max-width:900px">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Resultados de laboratorio</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div style="font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--clr-text-3)">Hemograma</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Hemoglobina (g/dL)</label>
+                <input type="number" class="form-input" value="13.5" step="0.1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hematocrito (%)</label>
+                <input type="number" class="form-input" value="40.5" step="0.1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Plaquetas (×10³/μL)</label>
+                <input type="number" class="form-input" value="250">
+              </div>
+            </div>
+            <div style="font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--clr-text-3);margin-top:4px">Serología</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">VIH</label>
+                <select class="form-select"><option>No reactivo</option><option>Reactivo</option><option>Indeterminado</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hepatitis B</label>
+                <select class="form-select"><option>No reactivo</option><option>Reactivo</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hepatitis C</label>
+                <select class="form-select"><option>No reactivo</option><option>Reactivo</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sífilis (VDRL)</label>
+                <select class="form-select"><option selected>No reactivo</option><option>Reactivo</option></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Aptitud para donación</label>
+              <select class="form-select"><option selected>✅ Apta para uso</option><option>❌ No apta</option><option>⚠️ Requiere segunda muestra</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Observaciones del laboratorio</label>
+              <textarea class="form-textarea" placeholder="Notas del patólogo o técnico de laboratorio..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="form-actions">
+            <button class="btn btn-accent">🔬 Guardar resultado</button>
+            <a href="extracciones_agenda.html" class="btn btn-secondary">Cancelar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="height:fit-content">
+        <div class="card-header"><span class="card-title">Datos del donante</span></div>
+        <div class="card-body">
+          <div class="detail-grid">
+            <div class="detail-item"><div class="label">Nombre</div><div class="value">Graciela Méndez Juárez</div></div>
+            <div class="detail-item"><div class="label">Tipo de sangre</div><div class="value"><strong>A+</strong></div></div>
+            <div class="detail-item"><div class="label">Edad</div><div class="value">38 años</div></div>
+            <div class="detail-item"><div class="label">Extracción</div><div class="value">EXT-3302</div></div>
+            <div class="detail-item"><div class="label">Fecha</div><div class="value">17 Feb 2025</div></div>
+            <div class="detail-item"><div class="label">Tipo</div><div class="value">Terapéutica</div></div>
+            <div class="detail-item"><div class="label">Volumen</div><div class="value">450 mL</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
